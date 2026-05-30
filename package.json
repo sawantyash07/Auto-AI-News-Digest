@@ -1,0 +1,24 @@
+{
+  "name": "auto-ai-news-digest",
+  "version": "1.0.0",
+  "description": "Daily AI news digest generator with PDF email delivery",
+  "main": "src/index.js",
+  "scripts": {
+    "daily": "node src/index.js",
+    "dry-run": "node src/index.js --dry-run",
+    "setup-task": "powershell -ExecutionPolicy Bypass -File .\\scripts\\setup-task.ps1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@mozilla/readability": "^0.6.0",
+    "dotenv": "^17.4.2",
+    "google-news-decoder": "^1.0.1",
+    "jsdom": "^29.1.1",
+    "nodemailer": "^8.0.10",
+    "pdfkit": "^0.18.0",
+    "rss-parser": "^3.13.0"
+  }
+}
