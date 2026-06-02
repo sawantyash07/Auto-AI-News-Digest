@@ -2,6 +2,8 @@
 
 This project collects AI-related stories published within a configurable time window, ranks them for relevance, builds a newspaper-style PDF digest, and emails the digest to a configured Gmail recipient. It also includes Windows Task Scheduler scripts so the workflow can run automatically every day.
 
+If you want the email to arrive even when your laptop is turned off, use the GitHub Actions workflow in `.github/workflows/daily-ai-news-digest.yml`. It runs daily at **8:00 AM Asia/Calcutta** (`30 2 * * *` UTC) and uses your GitHub Secrets instead of the local `.env` file.
+
 ## What the project does
 
 On each run, the app:
@@ -150,6 +152,21 @@ Typical setup:
 1. Enable 2-Step Verification on the Gmail account.
 2. Generate a Google App Password.
 3. Put that value in `SMTP_PASS`.
+
+## GitHub Actions setup
+
+To run the digest without your laptop being on, add these repository secrets:
+
+- `GMAIL_USER`
+- `GMAIL_APP_PASSWORD`
+- `DIGEST_RECIPIENT`
+
+The workflow maps those secrets into the app's existing SMTP variables:
+
+- `EMAIL_TO` from `DIGEST_RECIPIENT`
+- `EMAIL_FROM` from `GMAIL_USER`
+- `SMTP_USER` from `GMAIL_USER`
+- `SMTP_PASS` from `GMAIL_APP_PASSWORD`
 
 ## Available commands
 
